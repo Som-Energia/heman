@@ -7,7 +7,6 @@
 He-Man provides an authenticated API to access several information regarding Som Energia.
 
 - CCH curves from distribution
-- Infoenergia profiles
 
 ## Development
 
