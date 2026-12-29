@@ -1,5 +1,5 @@
 from heman.config import mongo
-from pymongo import ASCENDING, DESCENDING
+from pymongo import ASCENDING
 
 from .datetimeutils import as_naive
 
@@ -59,4 +59,3 @@ class MongoCurveBackend:
                 datetime=as_naive(x['datetime']),
                 ai=float(x['ai']),
             )
-
