@@ -60,14 +60,14 @@ jobs:
       - name: Install dependencies on Py2
         if: matrix.python-version < '3'
         run: |
-          pip install -r requirements.txt # needed to use empowering and amoniak from git not from pypi
+          pip install -r requirements.txt
           pip install -e .
 
       - name: Install dependencies Py3
         if: matrix.python-version >= '3'
         run: |
           pip install "setuptools<58" # use_2to3 dropped, in pymongo indirect flask-pymongo. Should be installed before requirements.txt
-          pip install -r requirements-py3.txt # needed to use empowering and amoniak from git not from pypi
+          pip install -r requirements-py3.txt
           pip install -e .
 
       - uses: BSFishy/pip-action@v1

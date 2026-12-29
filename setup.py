@@ -11,7 +11,7 @@ with open('README.md', 'r') as desc:
 setup(
     name='heman',
     version='1.2.0',
-    description="Uses the Empowering Sword (a.k.a Empowering Proxy API for users)",
+    description="Authenticated API for Som Energia electricity consumption curves",
     packages=find_packages(),
     package_data={'': ['requirements.txt']},
     url='https://github.com/gisce/heman',

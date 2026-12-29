@@ -17,10 +17,6 @@ import os
 import shlex
 from heman import VERSION
 
-# Empowering fake config
-
-os.environ['EMPOWERING_COMPANY_ID'] = '123456789'
-
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.

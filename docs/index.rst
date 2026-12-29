@@ -8,19 +8,15 @@ He-Man's documentation!
 
 Version: |version|
 
-**He-Man** uses the *Empowering* Sword and does great things.
-
-He-Man is a Empowering insight engine proxy which has results cached in a
-MongoDB database.
+**He-Man** provides an authenticated API for Som Energia electricity
+consumption curves, backed by MongoDB and Timescale.
 
 Features
 --------
 
-:Authentification and security:
+:Authentication and security:
     To make API calls to He-Man you must have a token, and you can only view
-    resources associated with this token. Eg. Reports only for your contracts.
-:Insigth engine compatible API:
-    Endpoints and resources are compatible with the Empowering API.
+    curves for CUPS associated with this token.
 
 Contents:
 
@@ -38,4 +34,3 @@ Indices and tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-

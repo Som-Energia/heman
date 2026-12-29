@@ -21,10 +21,6 @@ mongo<4 # api changes, required mongo>=3 against amoniak requirements
 #MarkupSafe<2 # Py2, indirect jinja2 <- flask
 #coverage<6 # Py2, indirect pytest-cov
 
-#empowering # version 1.15.4 not released in pypi
-empowering@git+https://github.com/gisce/empowering@v0.15.4#egg=empowering-0.15.4
-#amoniak   # last changes not in a release
-amoniak@git+https://github.com/gisce/amoniak@master#egg=amoniak-0.9.2
 mock
 pytest
 pytest-cov

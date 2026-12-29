@@ -21,8 +21,8 @@ API Endpoints
 .. automodule:: heman.api
     :members:
 
-Empowering services
--------------------
+CCH curves
+----------
 
-.. automodule:: heman.api.empowering
+.. automodule:: heman.api.cch
     :members:

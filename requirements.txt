@@ -21,10 +21,6 @@ coverage<6 # Py2, indirect pytest-cov
 psycopg2-binary==2.8.6
 somutils
 
-#empowering # version 1.15.4 not released in pypi
-empowering@git+https://github.com/gisce/empowering@v0.15.4#egg=empowering-0.15.4
-#amoniak   # last changes not in a release
-amoniak@git+https://github.com/gisce/amoniak@master#egg=amoniak-0.9.2
 mock<4 # Py2
 pytest<5 # Py2
 pytest-cov<3 # Py2
@@ -36,4 +32,3 @@ blinker
 flask-login<0.3.0
 flask-cors<4 # Py2
 yamlns>=0.10.0 # yaml_snapshot introduced in this version
-
