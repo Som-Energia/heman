@@ -1,13 +1,12 @@
 # He-Man
 
-⚔ Uses the Empowering Sword (a.k.a Empowering Proxy API for users).
+Authenticated API for Som Energia electricity consumption curves.
 
 ## Features
 
 He-Man provides an authenticated API to access several information regarding Som Energia.
 
 - CCH curves from distribution
-- Infoenergia profiles
 
 ## Development
 
@@ -20,11 +19,10 @@ He-Man provides an authenticated API to access several information regarding Som
 
 #### Infrastructure virtualization
 In order to run the application and infrastructure dependencies locally
-we can use Docker to launch a mongo and redis servers:
+we can use Docker to launch a MongoDB server:
 
 ```bash
 docker run -it --rm -p 27017:27017 mongo
-docker run -it --rm -p 6379:6379 redis
 ```
 
 ### Tests

@@ -11,18 +11,7 @@ jobs:
     env:
       TRAVIS: 'true' # Skip tests requiring data
       MONGO_URI: 'mongodb://localhost:27017/heman'
-      SENTRY_REDIS_HOST: http://localhost:6379
-      #SENTRY_DSN: 'http://localhost:6379'
     services:
-      redis:
-        image: redis
-        ports:
-          - 6379:6379
-        #options: --entrypoint redis-server
-      sentry:
-        image: sentry
-        ports:
-          - 8099:80
       mongo:
         image: mongo
         ports:
@@ -34,8 +23,6 @@ jobs:
             #- '3.9'
         mongodb-version:
           - 2
-        redis-version:
-          - 6
     name: Python ${{ matrix.python-version }}
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -60,14 +47,14 @@ jobs:
       - name: Install dependencies on Py2
         if: matrix.python-version < '3'
         run: |
-          pip install -r requirements.txt # needed to use empowering and amoniak from git not from pypi
+          pip install -r requirements.txt
           pip install -e .
 
       - name: Install dependencies Py3
         if: matrix.python-version >= '3'
         run: |
           pip install "setuptools<58" # use_2to3 dropped, in pymongo indirect flask-pymongo. Should be installed before requirements.txt
-          pip install -r requirements-py3.txt # needed to use empowering and amoniak from git not from pypi
+          pip install -r requirements-py3.txt
           pip install -e .
 
       - uses: BSFishy/pip-action@v1

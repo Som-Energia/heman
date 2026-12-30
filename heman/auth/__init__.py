@@ -13,22 +13,6 @@ login_manager = LoginManager()
 """
 
 
-def check_contract_allowed(func):
-    """Check if Contract is allowed by token
-    """
-    @wraps(func)
-    def decorator(*args, **kwargs):
-        contract = kwargs.get('contract')
-        if (
-            contract
-            and current_user.is_authenticated()
-            and not current_user.allowed(contract)
-        ):
-            return current_app.login_manager.unauthorized()
-        return func(*args, **kwargs)
-    return decorator
-
-
 def check_cups_allowed(func):
     """Check if CUPS is allowd by token
     """
@@ -43,10 +27,6 @@ def check_cups_allowed(func):
             return current_app.login_manager.unauthorized()
         return func(*args, **kwargs)
     return decorator
-
-
-def get_perm(contract, perm):
-    return current_user.perm(contract, perm)
 
 
 class APIUser(UserMixin):
@@ -66,13 +46,6 @@ class APIUser(UserMixin):
 
     def allowed(self, value, key='name'):
         return value in [x[key] for x in self.allowed_contracts]
-
-    def perm(self, contract, key='onlycch'):
-        for x in self.allowed_contracts:
-            if x['name'] == contract:
-                return x.get(key, False)
-
-        return False
 
 
 @login_manager.header_loader

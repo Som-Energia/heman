@@ -1,14 +1,11 @@
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 import json
-import time
 
 from flask import current_app, jsonify, request, Response
-from pymongo import ASCENDING
 
 from heman.api import AuthorizedResource
 from heman.auth import check_cups_allowed
-from heman.config import mongo
 
 from .datetimeutils import to_local, as_naive, utc_timestamp_ms
 from .mongo_curve_backend import MongoCurveBackend
@@ -84,9 +81,6 @@ class CCHFact(CCHResource):
             p1_curve = next(cursor_p1, False)
 
         return curves
-
-    def _query_result_length(self, result):
-        return result.count()
 
     def get(self, cups, period):
         interval = request.args.get('interval')

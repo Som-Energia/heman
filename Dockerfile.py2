@@ -1,0 +1,19 @@
+FROM python:2.7.17
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app
+
+WORKDIR /app
+RUN python -m pip install --no-cache-dir \
+    pip==20.3.4 setuptools==44.1.1 wheel==0.36.2
+COPY requirements-testing-py2.txt /tmp/requirements-testing-py2.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements-testing-py2.txt
+# virtualenv is bundled in this base image, but is absent from testing's inventory.
+RUN python -m pip uninstall -y virtualenv
+
+COPY . /app
+RUN python docker-check-dependencies.py
+EXPOSE 5000
+CMD ["python", "docker-entrypoint.py"]
