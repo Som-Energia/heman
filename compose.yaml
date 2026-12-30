@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.py2
+    env_file:
+      - path: .env.local
+        format: raw
+    ports:
+      - "127.0.0.1:5000:5000"

@@ -1,0 +1,16 @@
+.git
+.env*
+!.env.local.example
+.venv
+venv
+env
+**/__pycache__
+**/*.pyc
+**/*.pyo
+*.egg-info
+build
+dist
+.coverage*
+.pytest_cache
+htmlcov
+testdata
